@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "edilint"
+version = "0.1.0"
+description = "Plain-English summaries and checks for EDIFACT/EANCOM files"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["pydifact==0.2.3"]
+keywords = ["edi", "edifact", "eancom", "desadv", "lint"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+edilint = "edilint.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/edilint"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
